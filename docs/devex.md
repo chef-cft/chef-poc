@@ -4,12 +4,12 @@
 
 Download and install the Chef Workstation (Developer Kit)
 
-- macOS / Linux Installer: `curl -L https://chefdownload-commercial.chef.io/install.sh?license_id=tmns-7ccf0526-f679-45a6-9878-c022c5f93601-6104 | sudo bash -s -- -P chef-workstation`
-- Windows Installer: `. { iwr -useb https://chefdownload-commercial.chef.io/install.ps1?license_id=tmns-7ccf0526-f679-45a6-9878-c022c5f93601-6104 } | iex; install -project chef-workstation`
+- macOS / Linux Installer: `curl -L https://chefdownload-commercial.chef.io/install.sh?license_id=tmns-0f44daeb-5a89-4a05-83fb-fd1c8f08d352-2010 | sudo bash -s -- -P chef-workstation`
+- Windows Installer: `. { iwr -useb https://chefdownload-commercial.chef.io/install.ps1?license_id=tmns-0f44daeb-5a89-4a05-83fb-fd1c8f08d352-2010 } | iex; install -project chef-workstation`
 
-- [Windows 10](https://chefdownload-commerical.chef.io/stable/chef-workstation/download?eol=true&license_id=tmns-7ccf0526-f679-45a6-9878-c022c5f93601-6104&m=x86_64&p=windows&pv=10&v=25.5.1084)
-- [macOS 14](https://chefdownload-commerical.chef.io/stable/chef-workstation/download?eol=true&license_id=tmns-7ccf0526-f679-45a6-9878-c022c5f93601-6104&m=aarch64&p=mac_os_x&pv=14&v=25.5.1084)
-- [Linux 2204 / WSL](https://chefdownload-commerical.chef.io/stable/chef-workstation/download?eol=true&license_id=tmns-7ccf0526-f679-45a6-9878-c022c5f93601-6104&m=x86_64&p=ubuntu&pv=22.04&v=25.5.1084)
+- [Windows 10](https://chefdownload-commerical.chef.io/stable/chef-workstation/download?eol=true&license_id=tmns-0f44daeb-5a89-4a05-83fb-fd1c8f08d352-2010&m=x86_64&p=windows&pv=10&v=25.5.1084)
+- [macOS 14](https://chefdownload-commerical.chef.io/stable/chef-workstation/download?eol=true&license_id=tmns-0f44daeb-5a89-4a05-83fb-fd1c8f08d352-2010&m=aarch64&p=mac_os_x&pv=14&v=25.5.1084)
+- [Linux 2204 / WSL](https://chefdownload-commerical.chef.io/stable/chef-workstation/download?eol=true&license_id=tmns-0f44daeb-5a89-4a05-83fb-fd1c8f08d352-2010&m=x86_64&p=ubuntu&pv=22.04&v=25.5.1084)
 
 ## Configure Workstation to connect to the PoC Environment
 
@@ -17,20 +17,20 @@ Create the ~/.chef/credentials file with
 
 ```sh
 [default]
-client_name = "pang-admin"
-client_key = "~/.chef/pang-admin.pem"
-chef_server_url = "https://pang.demo.chef.io/organizations/demo"
-chef_server_root = "https://pang.demo.chef.io/"
+client_name = "pga-admin"
+client_key = "~/.chef/pga-admin.pem"
+chef_server_url = "https://pgatourhq.saas.chef.io/organizations/demo"
+chef_server_root = "https://pgatourhq.saas.chef.io/"
 cookbook_path = ['~/chef-repo']
 ```
 
-> We will all use the pang-admin user object for now. This will grant Admin privileges of the Org. We will talk about Orgs later.
+> We will all use the pga-admin user object for now. This will grant Admin privileges of the Org. We will talk about Orgs later.
 
-1. Create pang-admin.pem key with the key provided by Solution Architect
+1. Create pga-admin.pem key with the key provided by Solution Architect
 2. Test the connectivity with `knife ssl fetch` and `knife ssl check`.
 3. We'll come back to this shortly.
 
-### Setup Podman with Docker Sockets
+### Setup Podman with Docker Sockets (OPTIONAL)
 
 This is a magic script that should install Podman on a fresh Ubuntu 24.04 image:
 
